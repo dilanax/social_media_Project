@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { X, LogIn, UserPlus, Zap, CheckCircle2 } from "lucide-react";
 
 interface AuthModalProps {
@@ -222,6 +223,16 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
               >
                 bob
               </button>
+            </div>
+            
+            <div className="pt-2 text-center">
+              <Link
+                href={mode === "login" ? "/login" : "/register"}
+                onClick={onClose}
+                className="text-[11px] font-semibold text-sky-400 hover:text-sky-300 underline transition-colors"
+              >
+                Or open full-screen {mode === "login" ? "Login Page (/login)" : "Register Page (/register)"}
+              </Link>
             </div>
           </div>
         </div>

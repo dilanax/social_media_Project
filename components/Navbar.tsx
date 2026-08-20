@@ -178,24 +178,18 @@ function NavbarContent({
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => {
-                  setAuthMode("login");
-                  setIsAuthOpen(true);
-                }}
-                className="px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+              <Link
+                href="/login"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-900 border border-transparent hover:border-slate-800 rounded-xl transition-all"
               >
                 Log In
-              </button>
-              <button
-                onClick={() => {
-                  setAuthMode("register");
-                  setIsAuthOpen(true);
-                }}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 transition-all"
+              </Link>
+              <Link
+                href="/register"
+                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold border border-slate-700 shadow-sm transition-all"
               >
                 Sign Up
-              </button>
+              </Link>
             </div>
           )}
         </div>
