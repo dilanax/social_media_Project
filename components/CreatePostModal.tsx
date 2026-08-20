@@ -47,11 +47,11 @@ export default function CreatePostModal({ isOpen, onClose, onPostCreated }: Crea
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-lg my-auto max-h-[90vh] flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100 animate-fadeIn">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80 shrink-0">
           <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse" />
             Create New Post
@@ -64,19 +64,21 @@ export default function CreatePostModal({ isOpen, onClose, onPostCreated }: Crea
           </button>
         </div>
 
-        {/* Rate Limit Notice */}
-        <div className="px-6 pt-4">
-          <div className="px-3.5 py-2 bg-sky-950/40 border border-sky-800/50 rounded-xl text-sky-300 text-xs flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              Rate Limit Policy:
-            </span>
-            <span className="font-semibold">Max 5 posts / hour</span>
+        {/* Scrollable Container */}
+        <div className="overflow-y-auto flex-1">
+          {/* Rate Limit Notice */}
+          <div className="px-6 pt-4">
+            <div className="px-3.5 py-2 bg-sky-950/40 border border-sky-800/50 rounded-xl text-sky-300 text-xs flex items-center justify-between">
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                Rate Limit Policy:
+              </span>
+              <span className="font-semibold">Max 5 posts / hour</span>
+            </div>
           </div>
-        </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
             <div className="p-3.5 bg-red-950/70 border border-red-800/80 rounded-xl text-red-300 text-xs font-medium flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
@@ -131,6 +133,7 @@ export default function CreatePostModal({ isOpen, onClose, onPostCreated }: Crea
           </div>
         </form>
 
+        </div>
       </div>
     </div>
   );

@@ -131,19 +131,13 @@ function NavbarContent({
           </Link>
 
           {/* Create Post Button */}
-          <button
-            onClick={() => {
-              if (user) setIsCreateOpen(true);
-              else {
-                setAuthMode("login");
-                setIsAuthOpen(true);
-              }
-            }}
+          <Link
+            href="/create"
             className="flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-sky-500/20 transition-all transform active:scale-95 shrink-0"
           >
             <PlusCircle className="w-4 h-4" />
             <span className="hidden sm:inline">Create Post</span>
-          </button>
+          </Link>
 
           {/* Auth State */}
           {loadingUser ? (
