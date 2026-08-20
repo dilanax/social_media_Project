@@ -76,11 +76,11 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-md my-auto max-h-[90vh] flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100 animate-fadeIn">
         
         {/* Header Tabs */}
-        <div className="flex border-b border-slate-800 bg-slate-950/60">
+        <div className="flex border-b border-slate-800 bg-slate-950/80 shrink-0">
           <button
             onClick={() => { setMode("login"); setError(""); }}
             className={`flex-1 py-3.5 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition-all ${
@@ -113,7 +113,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialMode = "l
         </div>
 
         {/* Form Body */}
-        <div className="p-6 space-y-5">
+        <div className="p-6 space-y-4 overflow-y-auto flex-1">
           {error && (
             <div className="p-3 bg-red-950/70 border border-red-800/80 rounded-xl text-red-300 text-xs font-medium flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
